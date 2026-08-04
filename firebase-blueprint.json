@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Administrator account profile in AgentOS",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique user ID from Firebase Auth" },
+        "name": { "type": "string", "description": "Admin display name" },
+        "email": { "type": "string", "format": "email", "description": "Admin email address" },
+        "avatar": { "type": "string", "description": "Avatar image URL" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account registration timestamp" }
+      },
+      "required": ["uid", "name", "email"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Employee record synchronized from Slack and ClickUp",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique employee identifier" },
+        "name": { "type": "string", "description": "Full name of the employee" },
+        "slackId": { "type": "string", "description": "Slack Member ID" },
+        "clickupId": { "type": "string", "description": "ClickUp User ID" },
+        "role": { "type": "string", "description": "Job title or role" },
+        "status": { "type": "string", "enum": ["active", "away", "offline"], "description": "Current active status" },
+        "email": { "type": "string", "format": "email", "description": "Employee email address" }
+      },
+      "required": ["id", "name", "slackId"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Workforce task synchronized from ClickUp or Linear",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Source platform task identifier" },
+        "title": { "type": "string", "description": "Task summary" },
+        "assigneeId": { "type": "string", "description": "ID of assigned employee" },
+        "status": { "type": "string", "enum": ["todo", "in-progress", "review", "completed"], "description": "Task status" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"], "description": "Task priority level" },
+        "source": { "type": "string", "enum": ["clickup", "linear"], "description": "Originating enterprise system" },
+        "workspace": { "type": "string", "description": "Workspace or folder name" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last synchronisation time" }
+      },
+      "required": ["id", "title", "status", "priority", "source"]
+    },
+    "Log": {
+      "title": "Log",
+      "description": "System operation or authorization event audit log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique log entry ID" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "Event occurrence timestamp" },
+        "service": { "type": "string", "enum": ["Slack", "ClickUp", "Hermes", "Authentication", "System"], "description": "Source service" },
+        "message": { "type": "string", "description": "Detailed log message content" },
+        "level": { "type": "string", "enum": ["info", "warning", "error"], "description": "Severity level" },
+        "user": { "type": "string", "description": "User or identity associated with event" }
+      },
+      "required": ["id", "timestamp", "service", "message", "level"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Multi-turn Slack message thread with Gemini AI Bot via Hermes Gateway",
+      "type": "object",
+      "properties": {
+        "threadId": { "type": "string", "description": "Slack Thread TS or session identifier" },
+        "messages": { "type": "string", "description": "JSON stringified chat message array" },
+        "lastUpdated": { "type": "string", "format": "date-time", "description": "Timestamp of the last message" },
+        "slackUserId": { "type": "string", "description": "Slack user ID talking to the bot" },
+        "isAuthorized": { "type": "boolean", "description": "Whether the user was verified" }
+      },
+      "required": ["threadId", "messages", "lastUpdated", "slackUserId", "isAuthorized"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Admin account entries keyed by Auth UID"
+    },
+    "employees/{employeeId}": {
+      "schema": "Employee",
+      "description": "Synchronised team members directory"
+    },
+    "tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Centralized project management task tracker state"
+    },
+    "logs/{logId}": {
+      "schema": "Log",
+      "description": "Unified platform transaction audit log storage"
+    },
+    "conversations/{conversationId}": {
+      "schema": "Conversation",
+      "description": "Hermes conversation history and thread indexes"
+    }
+  }
+}

@@ -1,0 +1,111 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: Verify if user is signed in
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Helper: Verify if user is owner of the record
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Helper: Check for valid ID syntax
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Helper: Standard string size limits
+    function isValidString(val, min, max) {
+      return val is string && val.size() >= min && val.size() <= max;
+    }
+
+    // Entity Validation: User Profile
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'name', 'email'])
+        && data.keys().size() <= 5
+        && data.uid == request.auth.uid
+        && isValidString(data.name, 1, 100)
+        && isValidString(data.email, 3, 150);
+    }
+
+    // Entity Validation: Employee
+    function isValidEmployee(data) {
+      return data.keys().hasAll(['id', 'name', 'slackId', 'role', 'status', 'email'])
+        && data.keys().size() <= 7
+        && isValidId(data.id)
+        && isValidString(data.name, 1, 100)
+        && isValidString(data.slackId, 2, 50)
+        && isValidString(data.role, 1, 100)
+        && data.status in ['active', 'away', 'offline']
+        && isValidString(data.email, 3, 150);
+    }
+
+    // Entity Validation: Task
+    function isValidTask(data) {
+      return data.keys().hasAll(['id', 'title', 'status', 'priority', 'source'])
+        && data.keys().size() <= 8
+        && isValidId(data.id)
+        && isValidString(data.title, 1, 250)
+        && data.status in ['todo', 'in-progress', 'review', 'completed']
+        && data.priority in ['low', 'medium', 'high', 'urgent']
+        && data.source in ['clickup', 'linear'];
+    }
+
+    // Entity Validation: Log
+    function isValidLog(data) {
+      return data.keys().hasAll(['id', 'timestamp', 'service', 'message', 'level'])
+        && data.keys().size() <= 6
+        && isValidId(data.id)
+        && data.service in ['Slack', 'ClickUp', 'Hermes', 'Authentication', 'System']
+        && data.level in ['info', 'warning', 'error']
+        && isValidString(data.message, 1, 1000);
+    }
+
+    // Entity Validation: Conversation
+    function isValidConversation(data) {
+      return data.keys().hasAll(['threadId', 'messages', 'lastUpdated', 'slackUserId', 'isAuthorized'])
+        && data.keys().size() <= 5
+        && isValidString(data.threadId, 1, 100)
+        && isValidString(data.slackUserId, 1, 50)
+        && data.isAuthorized is bool;
+    }
+
+    // Collection: Users Profiles
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create, update: if isOwner(userId) && isValidUser(request.resource.data);
+      allow delete: if isOwner(userId);
+    }
+
+    // Collection: Employees Directory
+    match /employees/{employeeId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && isValidId(employeeId) && isValidEmployee(request.resource.data);
+      allow delete: if isSignedIn();
+    }
+
+    // Collection: Tasks Tracker
+    match /tasks/{taskId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && isValidId(taskId) && isValidTask(request.resource.data);
+      allow delete: if isSignedIn();
+    }
+
+    // Collection: Unified System Log (Append-only for integrity)
+    match /logs/{logId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidId(logId) && isValidLog(request.resource.data);
+      allow update, delete: if false; // Logs are immutable!
+    }
+
+    // Collection: Slack Thread Conversation Memories
+    match /conversations/{conversationId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && isValidId(conversationId) && isValidConversation(request.resource.data);
+      allow delete: if isSignedIn();
+    }
+  }
+}

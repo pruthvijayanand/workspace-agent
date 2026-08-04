@@ -1,0 +1,6 @@
+{
+  "name": "AgentOS - AI Workforce Management Platform",
+  "description": "Enterprise dashboard and playground for the AgentOS platform, featuring simulated Slack Socket Mode routing, ClickUp integrations, security logs, and live Gemini AI Gateway controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
