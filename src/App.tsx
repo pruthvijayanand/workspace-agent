@@ -36,6 +36,44 @@ function b64toBlob(b64Data: string, contentType = '', sliceSize = 512) {
   }
 }
 
+// ---------------- DEFAULT VECTOR USER AVATAR COMPONENT ----------------
+function DefaultUserAvatar({ 
+  className = "w-9 h-9", 
+  variant = "filled" 
+}: { 
+  className?: string; 
+  variant?: 'filled' | 'outline' | 'soft';
+}) {
+  if (variant === 'outline') {
+    return (
+      <svg className={`${className} shrink-0`} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="45" stroke="currentColor" strokeWidth="6" fill="white" />
+        <circle cx="50" cy="38" r="16" fill="currentColor" />
+        <path d="M22 82C22 66 34 58 50 58C66 58 78 66 78 82" fill="currentColor" />
+      </svg>
+    );
+  }
+
+  if (variant === 'soft') {
+    return (
+      <svg className={`${className} shrink-0 rounded-full`} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="50" fill="#CBD5E1" />
+        <circle cx="50" cy="38" r="17" fill="#F8FAFC" />
+        <path d="M22 84C22 68 34 58 50 58C66 58 78 68 78 84" fill="#F8FAFC" />
+      </svg>
+    );
+  }
+
+  // Default 'filled' - Dark solid circle with clean white head & shoulder silhouette cutout
+  return (
+    <svg className={`${className} shrink-0 rounded-full shadow-sm`} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="50" fill="#1E293B" />
+      <circle cx="50" cy="38" r="17" fill="#FFFFFF" />
+      <path d="M22 84C22 68 34 58 50 58C66 58 78 68 78 84" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
 // ---------------- MOCK DATA FOR ENTERPRISE DEMO ----------------
 
 interface Employee {
@@ -50,9 +88,17 @@ interface Employee {
 
 const initialEmployees: Employee[] = [
   { id: '1', name: 'Pruthvik', slackId: 'U883X', clickupId: 'CU-001', role: 'Lead AI Engineer', status: 'active', email: 'thepruthvik67@gmail.com' },
-  { id: '2', name: 'Alice Carter', slackId: 'U902A', clickupId: 'CU-002', role: 'Senior Backend Developer', status: 'active', email: 'alice.c@agentos.work' },
-  { id: '3', name: 'John Doe', slackId: 'U112B', clickupId: 'CU-003', role: 'Technical Project Manager', status: 'away', email: 'john.doe@agentos.work' },
-  { id: '4', name: 'Sophia Liu', slackId: 'U324Q', clickupId: 'CU-004', role: 'QA Automation Lead', status: 'offline', email: 'sophia.l@agentos.work' }
+  { id: '2', name: 'Anusha', slackId: 'U902A', clickupId: 'CU-002', role: 'Senior Backend Developer', status: 'active', email: 'anusha@agentos.work' },
+  { id: '3', name: 'Avyay', slackId: 'U112B', clickupId: 'CU-003', role: 'Technical Project Manager', status: 'away', email: 'avyay@agentos.work' },
+  { id: '4', name: 'Sharath', slackId: 'U324Q', clickupId: 'CU-004', role: 'QA Automation Lead', status: 'offline', email: 'sharath@agentos.work' },
+  { id: '5', name: 'Bharath', slackId: 'U501B', clickupId: 'CU-005', role: 'Full Stack Engineer', status: 'active', email: 'bharath@agentos.work' },
+  { id: '6', name: 'Chiranth', slackId: 'U502C', clickupId: 'CU-006', role: 'DevOps & Cloud Specialist', status: 'active', email: 'chiranth@agentos.work' },
+  { id: '7', name: 'Dhanush', slackId: 'U503D', clickupId: 'CU-007', role: 'Frontend UI/UX Developer', status: 'away', email: 'dhanush@agentos.work' },
+  { id: '8', name: 'Esha', slackId: 'U504E', clickupId: 'CU-008', role: 'Data Analyst & ML Specialist', status: 'active', email: 'esha@agentos.work' },
+  { id: '9', name: 'Pratham', slackId: 'U505P', clickupId: 'CU-009', role: 'System Architect', status: 'active', email: 'pratham@agentos.work' },
+  { id: '10', name: 'Rajesh', slackId: 'U506R', clickupId: 'CU-010', role: 'Product Operations Lead', status: 'active', email: 'rajesh@agentos.work' },
+  { id: '11', name: 'Tejas', slackId: 'U507T', clickupId: 'CU-011', role: 'Cybersecurity Analyst', status: 'away', email: 'tejas@agentos.work' },
+  { id: '12', name: 'Ullas', slackId: 'U508U', clickupId: 'CU-012', role: 'Cloud Infrastructure Lead', status: 'active', email: 'ullas@agentos.work' }
 ];
 
 interface Task {
@@ -154,9 +200,10 @@ export default function App() {
   // --- LEAVE REQUEST SYSTEM STATES ---
   const [leaveRequests, setLeaveRequests] = useState<any[]>([
     { id: 'l-1', empId: '1', employeeName: 'Pruthvik', startDate: '2026-07-28', endDate: '2026-07-30', days: 3, leaveType: 'Paid Leave', reason: 'Attending System Architecture Conference & Onsite Sync', status: 'Pending', requestedDate: '2026-07-27' },
-    { id: 'l-2', empId: '2', employeeName: 'Alice Carter', startDate: '2026-07-25', endDate: '2026-07-26', days: 2, leaveType: 'Unpaid Leave', reason: 'Personal errands & medical checkup', status: 'Approved', requestedDate: '2026-07-24' },
-    { id: 'l-3', empId: '3', employeeName: 'John Doe', startDate: '2026-08-01', endDate: '2026-08-02', days: 2, leaveType: 'Casual Leave', reason: 'Family engagement function', status: 'Pending', requestedDate: '2026-07-28' },
-    { id: 'l-4', empId: '4', employeeName: 'Sophia Liu', startDate: '2026-07-15', endDate: '2026-07-16', days: 2, leaveType: 'Paid Leave', reason: 'Automated testing framework certification', status: 'Approved', requestedDate: '2026-07-14' }
+    { id: 'l-2', empId: '2', employeeName: 'Anusha', startDate: '2026-07-25', endDate: '2026-07-26', days: 2, leaveType: 'Unpaid Leave', reason: 'Personal errands & medical checkup', status: 'Approved', requestedDate: '2026-07-24' },
+    { id: 'l-3', empId: '3', employeeName: 'Avyay', startDate: '2026-08-01', endDate: '2026-08-02', days: 2, leaveType: 'Casual Leave', reason: 'Family engagement function', status: 'Pending', requestedDate: '2026-07-28' },
+    { id: 'l-4', empId: '4', employeeName: 'Sharath', startDate: '2026-07-15', endDate: '2026-07-16', days: 2, leaveType: 'Paid Leave', reason: 'Automated testing framework certification', status: 'Approved', requestedDate: '2026-07-14' },
+    { id: 'l-5', empId: '5', employeeName: 'Bharath', startDate: '2026-08-05', endDate: '2026-08-06', days: 2, leaveType: 'Paid Leave', reason: 'System upgrade maintenance', status: 'Approved', requestedDate: '2026-08-03' }
   ]);
 
   const [leaveFilterFrom, setLeaveFilterFrom] = useState('');
@@ -186,9 +233,17 @@ export default function App() {
   // Attendance Logs State
   const [attendanceLogs, setAttendanceLogs] = useState<any[]>([
     { id: 'att-1', empId: '1', empName: 'Pruthvik', employeeName: 'Pruthvik', date: '2026-07-23', clockIn: '09:00 AM', clockOut: '06:00 PM', status: 'Present' },
-    { id: 'att-2', empId: '2', empName: 'Alice Carter', employeeName: 'Alice Carter', date: '2026-07-23', clockIn: '08:45 AM', clockOut: '05:45 PM', status: 'Present' },
-    { id: 'att-3', empId: '3', empName: 'John Doe', employeeName: 'John Doe', date: '2026-07-23', clockIn: '09:15 AM', clockOut: '06:15 PM', status: 'Present' },
-    { id: 'att-4', empId: '4', empName: 'Sophia Liu', employeeName: 'Sophia Liu', date: '2026-07-23', clockIn: '09:30 AM', clockOut: '06:30 PM', status: 'Present' }
+    { id: 'att-2', empId: '2', empName: 'Anusha', employeeName: 'Anusha', date: '2026-07-23', clockIn: '08:45 AM', clockOut: '05:45 PM', status: 'Present' },
+    { id: 'att-3', empId: '3', empName: 'Avyay', employeeName: 'Avyay', date: '2026-07-23', clockIn: '09:15 AM', clockOut: '06:15 PM', status: 'Present' },
+    { id: 'att-4', empId: '4', empName: 'Sharath', employeeName: 'Sharath', date: '2026-07-23', clockIn: '09:30 AM', clockOut: '06:30 PM', status: 'Present' },
+    { id: 'att-5', empId: '5', empName: 'Bharath', employeeName: 'Bharath', date: '2026-07-23', clockIn: '09:05 AM', clockOut: '06:05 PM', status: 'Present' },
+    { id: 'att-6', empId: '6', empName: 'Chiranth', employeeName: 'Chiranth', date: '2026-07-23', clockIn: '08:50 AM', clockOut: '05:50 PM', status: 'Present' },
+    { id: 'att-7', empId: '7', empName: 'Dhanush', employeeName: 'Dhanush', date: '2026-07-23', clockIn: '09:10 AM', clockOut: '06:10 PM', status: 'Present' },
+    { id: 'att-8', empId: '8', empName: 'Esha', employeeName: 'Esha', date: '2026-07-23', clockIn: '09:20 AM', clockOut: '06:20 PM', status: 'Present' },
+    { id: 'att-9', empId: '9', empName: 'Pratham', employeeName: 'Pratham', date: '2026-07-23', clockIn: '09:00 AM', clockOut: '06:00 PM', status: 'Present' },
+    { id: 'att-10', empId: '10', empName: 'Rajesh', employeeName: 'Rajesh', date: '2026-07-23', clockIn: '08:55 AM', clockOut: '05:55 PM', status: 'Present' },
+    { id: 'att-11', empId: '11', empName: 'Tejas', employeeName: 'Tejas', date: '2026-07-23', clockIn: '09:25 AM', clockOut: '06:25 PM', status: 'Present' },
+    { id: 'att-12', empId: '12', empName: 'Ullas', employeeName: 'Ullas', date: '2026-07-23', clockIn: '09:00 AM', clockOut: '06:00 PM', status: 'Present' }
   ]);
 
   // Daily Work Reports State
@@ -209,7 +264,7 @@ export default function App() {
     {
       id: 'rep-2',
       empId: '2',
-      empName: 'Alice Carter',
+      empName: 'Anusha',
       taskTitle: 'PostgreSQL Database Connection Pooler Optimization',
       progress: 100,
       blockers: 'None',
@@ -234,9 +289,9 @@ export default function App() {
   const [meetingTopic, setMeetingTopic] = useState('AgentOS Daily Stand-up & Task Sync');
   const [meetingDate, setMeetingDate] = useState('2026-07-24');
   const [meetingTime, setMeetingTime] = useState('11:00 AM');
-  const [meetingParticipants, setMeetingParticipants] = useState('Pruthvik, Alice Carter, John Doe');
+  const [meetingParticipants, setMeetingParticipants] = useState('Pruthvik, Anusha, Avyay, Sharath, Bharath, Chiranth, Dhanush');
   const [scheduledMeetings, setScheduledMeetings] = useState<any[]>([
-    { id: 'm1', topic: 'AgentOS Daily Stand-up', date: '2026-07-23', time: '10:00 AM', link: 'https://meet.google.com/new', host: 'John Doe' },
+    { id: 'm1', topic: 'AgentOS Daily Stand-up', date: '2026-07-23', time: '10:00 AM', link: 'https://meet.google.com/new', host: 'Avyay' },
     { id: 'm2', topic: 'Sprint Architecture & Task Allocation', date: '2026-07-24', time: '02:30 PM', link: 'https://meet.google.com/new', host: 'Pruthvik' }
   ]);
   const [uploadedResumeName, setUploadedResumeName] = useState<string | null>('Pruthvik_Senior_AI_Engineer_Resume.pdf');
@@ -265,19 +320,23 @@ export default function App() {
 
   const [whatsappChats, setWhatsappChats] = useState<Record<string, any[]>>({
     '#chat-workspace': [
-      { sender: 'other', senderName: 'Alice Carter', text: 'Good morning team! Welcome to ChatApps Workspace. All members & managers are connected here.', timestamp: '09:15 AM' },
-      { sender: 'other', senderName: 'John Doe', text: 'Morning team! ClickUp tasks and Fathom meeting notes are synced on localhost.', timestamp: '09:20 AM' },
-      { sender: 'other', senderName: 'Sophia Liu', text: 'QA test suites are running for the release. Updates arriving shortly.', timestamp: '09:22 AM' }
+      { sender: 'other', senderName: 'Anusha', text: 'Good morning team! Welcome to ChatApps Workspace. All members & managers are connected here.', timestamp: '09:15 AM' },
+      { sender: 'other', senderName: 'Avyay', text: 'Morning team! ClickUp tasks and Fathom meeting notes are synced on localhost.', timestamp: '09:20 AM' },
+      { sender: 'other', senderName: 'Sharath', text: 'QA test suites are running for the release. Updates arriving shortly.', timestamp: '09:22 AM' },
+      { sender: 'other', senderName: 'Bharath', text: 'Full-stack module build is verified on staging environment.', timestamp: '09:25 AM' }
     ],
-    'U902A': [ // Alice Carter's DM
-      { sender: 'other', senderName: 'Alice Carter', text: 'Hi! Let’s review the database schema optimization when you have a moment.', timestamp: 'Yesterday' },
-      { sender: 'user', senderName: 'Pruthvik', text: 'Sure Alice, I am analyzing the query connections right now.', timestamp: 'Yesterday' }
+    'U902A': [ // Anusha's DM
+      { sender: 'other', senderName: 'Anusha', text: 'Hi! Let’s review the database schema optimization when you have a moment.', timestamp: 'Yesterday' },
+      { sender: 'user', senderName: 'Pruthvik', text: 'Sure Anusha, I am analyzing the query connections right now.', timestamp: 'Yesterday' }
     ],
-    'U112B': [ // John Doe
-      { sender: 'other', senderName: 'John Doe', text: 'Hey, do you have any updates on the Hermes AI Gateway routing latency?', timestamp: '10:45 AM' }
+    'U112B': [ // Avyay
+      { sender: 'other', senderName: 'Avyay', text: 'Hey, do you have any updates on the Hermes AI Gateway routing latency?', timestamp: '10:45 AM' }
     ],
-    'U324Q': [ // Sophia Liu
-      { sender: 'other', senderName: 'Sophia Liu', text: 'Hey there! Could you help verify the webhook integration payloads on the staging environment?', timestamp: '08:30 AM' }
+    'U324Q': [ // Sharath
+      { sender: 'other', senderName: 'Sharath', text: 'Hey there! Could you help verify the webhook integration payloads on the staging environment?', timestamp: '08:30 AM' }
+    ],
+    'U501B': [ // Bharath
+      { sender: 'other', senderName: 'Bharath', text: 'Frontend UI component library is updated with default vector avatars.', timestamp: '09:00 AM' }
     ]
   });
 
@@ -877,7 +936,7 @@ The API returned task IDs and URLs but not titles/details. You can click any lin
                     <div key={emp.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/35 transition">
                       <div className="flex items-center gap-3">
                         <div className="relative">
-                          <img src={emp.avatar} alt={emp.name} className="w-11 h-11 rounded-full object-cover border border-slate-200" />
+                          <DefaultUserAvatar className="w-11 h-11" variant="filled" />
                           <span className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-white ${
                             emp.status === 'active' ? 'bg-emerald-500' : emp.status === 'away' ? 'bg-amber-400' : 'bg-slate-300'
                           }`}></span>
@@ -2383,7 +2442,7 @@ The API returned task IDs and URLs but not titles/details. You can click any lin
                                   }`}
                                 >
                                   <div className="relative shrink-0">
-                                    <img src={emp.avatar} alt="" className="w-9 h-9 rounded-full object-cover shadow-sm" />
+                                    <DefaultUserAvatar className="w-9 h-9" variant="filled" />
                                     <span className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border border-white ${
                                       emp.status === 'active' ? 'bg-emerald-500' : emp.status === 'away' ? 'bg-amber-400' : 'bg-slate-300'
                                     }`}></span>
@@ -2413,11 +2472,7 @@ The API returned task IDs and URLs but not titles/details. You can click any lin
                                   {activeChatId.substring(1, 3).toUpperCase()}
                                 </div>
                               ) : (
-                                <img 
-                                  src={employees.find(e => e.slackId === activeChatId)?.avatar} 
-                                  alt="" 
-                                  className="w-10 h-10 rounded-full object-cover shadow-sm" 
-                                />
+                                <DefaultUserAvatar className="w-10 h-10" variant="filled" />
                               )}
                               
                               <div>
@@ -3054,23 +3109,26 @@ The API returned task IDs and URLs but not titles/details. You can click any lin
                 <div className="divide-y divide-slate-100 border border-slate-150 rounded-xl overflow-hidden">
                   {pendingProfiles.map(prof => (
                     <div key={prof.id} className="p-4 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/50 transition">
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold text-slate-900 text-sm">{prof.name}</span>
-                          {prof.approved ? (
-                            <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full font-bold">
-                              ✓ Approved
-                            </span>
-                          ) : (
-                            <span className="text-[10px] bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-bold animate-pulse">
-                              ● Pending Approval
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-xs text-slate-500 font-mono mt-0.5">{prof.email}</p>
-                        <div className="flex items-center gap-3 mt-1 text-[11px] text-slate-600">
-                          <span>Dept: <strong className="text-slate-800">{prof.dept}</strong></span>
-                          <span>Role: <strong className="text-slate-800">{prof.role}</strong></span>
+                      <div className="flex items-center gap-3">
+                        <DefaultUserAvatar className="w-9 h-9" variant="filled" />
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-slate-900 text-sm">{prof.name}</span>
+                            {prof.approved ? (
+                              <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full font-bold">
+                                ✓ Approved
+                              </span>
+                            ) : (
+                              <span className="text-[10px] bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-bold animate-pulse">
+                                ● Pending Approval
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-slate-500 font-mono mt-0.5">{prof.email}</p>
+                          <div className="flex items-center gap-3 mt-1 text-[11px] text-slate-600">
+                            <span>Dept: <strong className="text-slate-800">{prof.dept}</strong></span>
+                            <span>Role: <strong className="text-slate-800">{prof.role}</strong></span>
+                          </div>
                         </div>
                       </div>
 
@@ -3090,8 +3148,7 @@ The API returned task IDs and URLs but not titles/details. You can click any lin
                                     clickupId: `CU-${Math.floor(100 + Math.random() * 900)}`,
                                     role: prof.role,
                                     status: 'active',
-                                    email: prof.email,
-                                    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&h=100&q=80'
+                                    email: prof.email
                                   }
                                 ]);
                               }
@@ -3262,13 +3319,7 @@ The API returned task IDs and URLs but not titles/details. You can click any lin
                           <tr key={log.id} className="hover:bg-slate-50/50">
                             <td className="p-3 font-bold text-slate-900">
                               <div className="flex items-center gap-2.5">
-                                {matchedEmp?.avatar ? (
-                                  <img src={matchedEmp.avatar} alt={displayName} className="w-7 h-7 rounded-full object-cover border border-slate-200 shrink-0" />
-                                ) : (
-                                  <div className="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-extrabold text-xs shrink-0">
-                                    {displayName.charAt(0).toUpperCase()}
-                                  </div>
-                                )}
+                                <DefaultUserAvatar className="w-7 h-7" variant="filled" />
                                 <div>
                                   <div className="font-bold text-slate-900 text-xs">{displayName}</div>
                                   <div className="text-[10px] text-slate-400 font-mono font-normal">
@@ -3841,7 +3892,8 @@ The API returned task IDs and URLs but not titles/details. You can click any lin
                         {employees.map(e => (
                           <tr key={e.id} className="hover:bg-slate-50/80">
                             <td className="p-3 font-mono font-bold text-slate-700">{e.id}</td>
-                            <td className="p-3 font-bold text-slate-900">
+                            <td className="p-3 font-bold text-slate-900 flex items-center gap-2.5">
+                              <DefaultUserAvatar className="w-6 h-6" variant="filled" />
                               <span>{e.name}</span>
                             </td>
                             <td className="p-3 font-mono text-slate-600">{e.email}</td>
@@ -4253,9 +4305,7 @@ The API returned task IDs and URLs but not titles/details. You can click any lin
             {/* Footer of Drawer (User Profile and Logout) */}
             <div className="border-t border-slate-800 pt-4 space-y-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center shrink-0">
-                  <Users className="w-5 h-5" />
-                </div>
+                <DefaultUserAvatar className="w-10 h-10" variant="filled" />
                 <div className="text-left flex-grow overflow-hidden">
                   <div className="text-xs font-extrabold text-white leading-tight truncate flex items-center gap-1.5">
                     {currentUser?.displayName || loggedInEmployee.name || 'Developer'}
@@ -4310,9 +4360,7 @@ The API returned task IDs and URLs but not titles/details. You can click any lin
             {/* Content */}
             <div className="space-y-4">
               <div className="flex items-center gap-4 bg-slate-50/80 p-4 rounded-2xl border border-slate-100">
-                <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0">
-                  <Users className="w-7 h-7" />
-                </div>
+                <DefaultUserAvatar className="w-14 h-14" variant="filled" />
                 <div>
                   <div className="text-base font-extrabold text-slate-900">{currentUser?.displayName || loggedInEmployee.name || 'Developer'}</div>
                   <div className="text-xs text-slate-500">{currentUser?.email || loggedInEmployee.email || 'developer@company.com'}</div>
